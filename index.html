@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鬼 Calibración ABTS – AS7341</title>
+<!-- Fuentes (internet) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<!-- Apariencia: todo el diseño vive en este archivo -->
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="oni" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M36 38 L24 4 L54 28Z M84 38 L96 4 L66 28Z" fill="#e8dcc0" stroke="#8a6d2f" stroke-width="2"/>
+    <path d="M60 18 C30 18 18 40 22 66 C25 90 42 108 60 112 C78 108 95 90 98 66 C102 40 90 18 60 18Z" fill="#d3382c" stroke="#5e100f" stroke-width="3"/>
+    <path d="M26 44 L52 54 M94 44 L68 54" stroke="#2a0807" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="42" cy="62" rx="9" ry="6.5" fill="#d9b25f"/><ellipse cx="78" cy="62" rx="9" ry="6.5" fill="#d9b25f"/>
+    <circle cx="43" cy="62" r="3" fill="#1a0a0a"/><circle cx="77" cy="62" r="3" fill="#1a0a0a"/>
+    <path d="M55 66 L60 80 L65 66" fill="none" stroke="#5e100f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34 88 Q60 78 86 88 Q60 106 34 88Z" fill="#1a0a0a"/>
+    <path d="M42 87 L46 97 L50 85Z M70 85 L74 97 L78 87Z" fill="#f4ecd8"/>
+  </svg>
+  <div>
+    <h1>鬼 ABTS · Calibración</h1>
+    <p class="sub">Canal F1 (415 nm) · tema <code id="base"></code></p>
+  </div>
+  <div class="stat">
+    <div class="seal" id="sC"><small>Broker</small><b id="cn">…</b></div>
+    <div class="seal" id="sE"><small>ESP32</small><b id="st">–</b></div>
+  </div>
+</header>
+
+<div class="btns">
+  <button id="bD"><span class="k">闇</span><span class="t">Oscuro<small>tapa cerrada</small></span></button>
+  <button id="bB" class="go"><span class="k">白</span><span class="t">Tomar blanco<small>lámina con tampón</small></span></button>
+  <button id="bS" class="go"><span class="k">始</span><span class="t">Iniciar medición<small>5 min · cada 5 s</small></span></button>
+  <button id="bR"><span class="k">戻</span><span class="t">Reset<small>descartar blanco</small></span></button>
+  <button id="bC" disabled><span class="k">保</span><span class="t">Descargar CSV<small>para Excel</small></span></button>
+</div>
+
+<div class="grid">
+  <div class="box">
+    <h2>記録 · Datos</h2>
+    <div class="tw"><table><thead><tr><th>t (s)</th><th>A</th><th>N</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h2>傾き · Pendiente dA/dt</h2>
+      <div class="big" id="v">–</div>
+      <div class="u" id="v2">Se muestra al terminar la medición</div>
+    </div>
+    <div class="box"><h2>曲線 · A vs t</h2><canvas id="cv"></canvas></div>
+  </div>
+</div>
+<div class="box" style="margin-top:16px"><h2>通信 · Mensajes</h2><div id="log"></div></div>
+</div>
+
+<!-- Librería MQTT (de terceros) -->
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<!-- Nuestro código. EL ORDEN IMPORTA: cada archivo usa los anteriores -->
+<script src="js/config.js"></script>
+<script src="js/grafica.js"></script>
+<script src="js/exportar.js"></script>
+<script src="js/comunicacion.js"></script>
+<script src="js/interfaz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
