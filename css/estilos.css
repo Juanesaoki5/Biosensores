@@ -48,3 +48,9 @@ tr:last-child td{color:var(--kin)}
 .u{color:var(--mu);font-size:.82rem;margin-top:4px}
 canvas{width:100%;height:250px;display:block}
 #log{height:100px;overflow:auto;white-space:pre-wrap;font:.78rem/1.45 ui-monospace,Consolas,monospace;color:var(--mu)}
+.big.fuera{color:var(--mu)}
+.rng{position:relative;height:8px;margin-top:12px;background:var(--sumi3);border:1px solid var(--kin2);border-radius:2px}
+.rng i{position:absolute;top:-4px;bottom:-4px;display:none}
+.rng .band{top:0;bottom:0;background:rgba(217,178,95,.35)}
+.rng .mark{width:3px;margin-left:-1.5px;background:var(--shu);box-shadow:0 0 8px rgba(211,56,44,.8)}
+.rl{display:flex;justify-content:space-between;color:var(--mu);font-size:.72rem;margin-top:3px}
